@@ -55,7 +55,7 @@ public class PaymentController {
             request.getAmount()
         );
 
-        kafkaTemplate.send("payments.submitted", paymentId, event);
+        kafkaTemplate.send("payments.submitted", paymentId, String.valueOf(event));
 
         return ResponseEntity.accepted().body(Map.of(
             "paymentId", paymentId,
